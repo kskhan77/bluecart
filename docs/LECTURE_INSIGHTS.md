@@ -3,7 +3,7 @@
 | lecture | idea | how we use it |
 |---|---|---|
 | L1 Intro | "Catalog of fruit": a dataset is one *operational definition*, not the truth | Frame the task as "Flint rules v1.0 on phone photos", not "recycling" in general |
-| L1 | Gen-AI allowed with disclosure | `docs/AI_USE_LOG.md` + AI note in every deliverable |
+| L1 | Gen-AI allowed with disclosure | AI statement submitted with every deliverable |
 | L1/L3 | Project pipeline: task → data → annotation → baselines → leaderboard → API | `docs/PROJECT_OVERVIEW.md` phase table |
 | L2 kNN + eval | Macro precision/recall/F1 | Primary metric macro-F1; gate = recall(not_accepted) |
 | L2 | Test set must be unseen and representative | `item_group_id` + `make_splits.py` (no clean/dirty twin leakage); later hold out a setting or photographer |

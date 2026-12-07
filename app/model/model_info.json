@@ -1,0 +1,30 @@
+{
+  "name": "blue-cart-check-resnet50-lr",
+  "version": "1.0",
+  "labels": [
+    "accepted",
+    "accepted_after_prep",
+    "cannot_determine",
+    "not_accepted"
+  ],
+  "backbone": "torchvision resnet50, weights IMAGENET1K_V2, final layer removed (2048 features), frozen",
+  "preprocessing": "ResNet50_Weights.IMAGENET1K_V2.transforms(): resize 232, centre crop 224, ImageNet mean/std",
+  "head": "StandardScaler + multinomial logistic regression, class_weight=balanced, C=0.1",
+  "trained_on": {
+    "train": 405,
+    "val": 58,
+    "note": "C chosen on val by macro-F1, then refit on train + val"
+  },
+  "test": {
+    "photos": 154,
+    "macro_f1": 0.5385,
+    "accuracy": 0.7597,
+    "recall_not_accepted": 0.7222,
+    "f1_per_class": {
+      "accepted": 0.8439,
+      "accepted_after_prep": 0.3636,
+      "not_accepted": 0.7647,
+      "cannot_determine": 0.1818
+    }
+  }
+}

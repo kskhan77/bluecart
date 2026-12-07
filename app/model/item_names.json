@@ -1,0 +1,349 @@
+{
+ "clip_model": "MobileCLIP2-S0",
+ "clip_pretrained": "dfndr2b",
+ "template": "a photo of {prompt}",
+ "temperature": 64.33,
+ "image_size": 256,
+ "mean": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "std": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "interpolation": "bilinear",
+ "resize_mode": "shortest",
+ "items": [
+  {
+   "prompt": "a disposable paper cup",
+   "name": "a disposable cup",
+   "family": "a disposable cup",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Disposable cups, paper or plastic, are never accepted in Flint: the city lists cups as not accepted, and paper cups have a plastic lining."
+  },
+  {
+   "prompt": "a plastic cup",
+   "name": "a disposable cup",
+   "family": "a disposable cup",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Disposable cups, paper or plastic, are never accepted in Flint: the city lists cups as not accepted, and paper cups have a plastic lining."
+  },
+  {
+   "prompt": "a coffee cup with a lid",
+   "name": "a disposable cup",
+   "family": "a disposable cup",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Disposable cups, paper or plastic, are never accepted in Flint: the city lists cups as not accepted, and paper cups have a plastic lining."
+  },
+  {
+   "prompt": "a plastic bottle",
+   "name": "a plastic bottle",
+   "family": "a plastic bottle",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Plastic bottles are accepted when they are empty and dry. Put the cap back on."
+  },
+  {
+   "prompt": "a plastic jug",
+   "name": "a plastic jug",
+   "family": "a plastic jug",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Plastic jugs are accepted when they are empty and dry. Put the cap back on."
+  },
+  {
+   "prompt": "a glass bottle",
+   "name": "a glass bottle",
+   "family": "a glass bottle",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Glass bottles are accepted when they are empty and dry."
+  },
+  {
+   "prompt": "a glass jar",
+   "name": "a glass jar",
+   "family": "a glass jar",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Glass jars are accepted when they are empty and dry."
+  },
+  {
+   "prompt": "an aluminum can",
+   "name": "an aluminum can",
+   "family": "an aluminum can",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Aluminum cans are accepted when they are empty and dry."
+  },
+  {
+   "prompt": "a tin can",
+   "name": "a steel (tin) can",
+   "family": "a steel (tin) can",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Steel cans are accepted when they are empty and dry."
+  },
+  {
+   "prompt": "a cardboard box",
+   "name": "a cardboard box",
+   "family": "a cardboard box",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Cardboard is accepted. Flatten the box first."
+  },
+  {
+   "prompt": "a pizza box",
+   "name": "a pizza box",
+   "family": "a pizza box",
+   "kind": "item",
+   "expects": null,
+   "rule": "A clean pizza box is cardboard and is accepted. One soaked with grease or with food left in it is not."
+  },
+  {
+   "prompt": "a milk or juice carton",
+   "name": "a carton",
+   "family": "a carton",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Cartons are accepted when they are empty and clean."
+  },
+  {
+   "prompt": "a sheet of paper",
+   "name": "paper",
+   "family": "paper",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Clean, dry paper is accepted."
+  },
+  {
+   "prompt": "a newspaper or magazine",
+   "name": "a newspaper or magazine",
+   "family": "a newspaper or magazine",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Newspapers, magazines and junk mail are accepted."
+  },
+  {
+   "prompt": "a plastic bag",
+   "name": "a plastic bag",
+   "family": "a plastic bag",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Plastic bags are never accepted: they jam the sorting machines. Recyclables must also go in loose, not bagged."
+  },
+  {
+   "prompt": "plastic wrap or film",
+   "name": "plastic wrap or film",
+   "family": "plastic wrap or film",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Plastic wrap, film and bubble wrap are never accepted: they jam the sorting machines."
+  },
+  {
+   "prompt": "a snack wrapper or chip bag",
+   "name": "a snack wrapper",
+   "family": "a snack wrapper",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Wrappers and chip bags are not on Flint's accepted list."
+  },
+  {
+   "prompt": "a styrofoam container",
+   "name": "a foam container",
+   "family": "a foam container",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Styrofoam is on Flint's not-accepted list."
+  },
+  {
+   "prompt": "a plastic food tub or container",
+   "name": "a plastic tub or container",
+   "family": "a plastic tub or container",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Plastic tubs and storage containers are accepted when they are empty and dry."
+  },
+  {
+   "prompt": "a plastic takeout container",
+   "name": "a plastic takeout container",
+   "family": "a plastic takeout container",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "A rigid plastic takeout container is accepted when it is empty and clean. A foam one is not."
+  },
+  {
+   "prompt": "an aluminum foil tray",
+   "name": "a foil tray",
+   "family": "a foil tray",
+   "kind": "item",
+   "expects": "accepted",
+   "rule": "Foil trays are accepted when they are empty and dry."
+  },
+  {
+   "prompt": "plastic cutlery",
+   "name": "plastic cutlery",
+   "family": "plastic cutlery",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Plastic forks, knives and spoons are on Flint's not-accepted list."
+  },
+  {
+   "prompt": "a drinking straw",
+   "name": "a straw",
+   "family": "a straw",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Straws are not accepted."
+  },
+  {
+   "prompt": "a paper towel or napkin",
+   "name": "a paper towel or napkin",
+   "family": "a paper towel or napkin",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Used paper towels, napkins and tissues are not on Flint's accepted list."
+  },
+  {
+   "prompt": "food waste",
+   "name": "food",
+   "family": "food",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Food and liquid are never accepted. Empty every container first."
+  },
+  {
+   "prompt": "a battery",
+   "name": "a battery",
+   "family": "a battery",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Batteries are never accepted in the cart. Take them to a drop-off site."
+  },
+  {
+   "prompt": "a cable or cord",
+   "name": "a cable or cord",
+   "family": "a cable or cord",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Cords, cables and hoses are never accepted: they wrap around the sorting machines."
+  },
+  {
+   "prompt": "an electronic device",
+   "name": "an electronic device",
+   "family": "an electronic device",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Electronics are never accepted in the cart. Take them to a drop-off site."
+  },
+  {
+   "prompt": "clothing or fabric",
+   "name": "clothing or fabric",
+   "family": "clothing or fabric",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Clothes and fabric are never accepted: they wrap around the sorting machines."
+  },
+  {
+   "prompt": "a ceramic mug or plate",
+   "name": "a ceramic mug or plate",
+   "family": "a ceramic mug or plate",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Ceramic and Pyrex are on Flint's not-accepted list."
+  },
+  {
+   "prompt": "a coffee mug with a handle",
+   "name": "a ceramic mug or plate",
+   "family": "a ceramic mug or plate",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Ceramic and Pyrex are on Flint's not-accepted list."
+  },
+  {
+   "prompt": "a drinking glass",
+   "name": "a drinking glass",
+   "family": "a drinking glass",
+   "kind": "item",
+   "expects": "not_accepted",
+   "rule": "Drinking glasses are not bottles or jars: this kind of glass is not accepted."
+  },
+  {
+   "prompt": "a spice jar or shaker",
+   "name": "a spice jar",
+   "family": "a spice jar",
+   "kind": "item",
+   "expects": null,
+   "rule": "An empty, clean spice jar is a container and is accepted. One with spice left in it needs to be emptied first."
+  },
+  {
+   "prompt": "a potted plant or flowers",
+   "name": "a plant",
+   "family": "a plant",
+   "kind": "outside",
+   "expects": "not_accepted",
+   "rule": "Plants are yard waste, not recycling. This is not packaging, paper or a container, and the model was not trained on it. Flint's blue cart takes only paper, cardboard, cartons, plastic bottles and containers, glass bottles and jars, and metal cans."
+  },
+  {
+   "prompt": "leaves, grass or tree branches",
+   "name": "yard waste",
+   "family": "yard waste",
+   "kind": "outside",
+   "expects": "not_accepted",
+   "rule": "Yard waste never goes in the blue cart. This is not packaging, paper or a container, and the model was not trained on it. Flint's blue cart takes only paper, cardboard, cartons, plastic bottles and containers, glass bottles and jars, and metal cans."
+  },
+  {
+   "prompt": "a tree, bush or garden",
+   "name": "plants outdoors",
+   "family": "plants outdoors",
+   "kind": "outside",
+   "expects": "not_accepted",
+   "rule": "Plants are yard waste, not recycling. This is not packaging, paper or a container, and the model was not trained on it. Flint's blue cart takes only paper, cardboard, cartons, plastic bottles and containers, glass bottles and jars, and metal cans."
+  },
+  {
+   "prompt": "a person",
+   "name": "a person",
+   "family": "a person",
+   "kind": "other",
+   "expects": null,
+   "rule": ""
+  },
+  {
+   "prompt": "a selfie of a person's face",
+   "name": "a person",
+   "family": "a person",
+   "kind": "other",
+   "expects": null,
+   "rule": ""
+  },
+  {
+   "prompt": "a room or office with no single item",
+   "name": "a room, not one item",
+   "family": "a room, not one item",
+   "kind": "other",
+   "expects": null,
+   "rule": ""
+  },
+  {
+   "prompt": "a pet or animal",
+   "name": "an animal",
+   "family": "an animal",
+   "kind": "other",
+   "expects": null,
+   "rule": ""
+  },
+  {
+   "prompt": "a screenshot or document on a screen",
+   "name": "a screen",
+   "family": "a screen",
+   "kind": "other",
+   "expects": null,
+   "rule": ""
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+rank,participant,run,approach,macro_f1_all,macro_f1_public,macro_f1_private,accuracy,recall_not_accepted,f1_accepted,f1_accepted_after_prep,f1_not_accepted,f1_cannot_determine,kaggle_submission_id,submitted,file
+1,Elijah Zinsli,run2EliSolo5,,0.6173,0.5805,0.6321,0.7792,0.7593,0.8428,0.6875,0.7961,0.1429,58683375,2026-11-21 19:12:29,58683375_Pub_0_58046_Priv_0_63213_run2EliSolo5.csv
+2,Jerad Dunne Group 1 DMAIC,run2,,0.6122,0.6677,0.573,0.7922,0.7222,0.8862,0.5,0.7959,0.2667,58802003,2026-11-24 00:19:55,58802003_Pub_0_66767_Priv_0_57303_run2.csv
+3,Elijah Zinsli,run3EliSolo5,,0.5923,0.5705,0.5914,0.7597,0.7593,0.8366,0.6111,0.8039,0.1176,58685352,2026-11-21 20:11:46,58685352_Pub_0_57053_Priv_0_59140_run3EliSolo5.csv
+4,Valen Bustamante,submission,,0.5826,0.5195,0.6242,0.7857,0.7222,0.8757,0.5,0.7879,0.1667,58854329,2026-11-24 23:27:32,58854329_Pub_0_51945_Priv_0_62415_submission.csv
+5,DavidVargasM,bluecart_submission,,0.5816,0.541,0.6053,0.7662,0.7037,0.8774,0.5238,0.7917,0.1333,58854914,2026-11-24 23:45:23,58854914_Pub_0_54097_Priv_0_60531_bluecart_submission.csv
+6,Elliot Pak,run1_mlp,,0.5671,0.5366,0.5875,0.7792,0.7037,0.8876,0.48,0.7677,0.1333,58809323,2026-11-24 03:42:44,58809323_Pub_0_53657_Priv_0_58752_run1_mlp.csv
+7,Valen Bustamante,submission_lr_embeddings,,0.5462,0.5233,0.5572,0.7468,0.7407,0.8481,0.4118,0.8,0.125,58854856,2026-11-24 23:43:34,58854856_Pub_0_52334_Priv_0_55719_submission_lr_embeddings.csv
+8,Baseline (Group 2),lr_resnet50,logistic regression on frozen ResNet-50 embeddings,0.5385,0.455,0.5952,0.7597,0.7222,0.8439,0.3636,0.7647,0.1818,,,lr_resnet50.csv
+9,Valen Bustamante,submission_lr_resnet50,,0.5375,0.4961,0.5648,0.7338,0.7037,0.8481,0.4242,0.76,0.1176,58854862,2026-11-24 23:43:46,58854862_Pub_0_49607_Priv_0_56477_submission_lr_resnet50.csv
+10,Elijah Zinsli,run1EliSolo5,,0.5342,0.4537,0.5898,0.7273,0.6852,0.8144,0.4286,0.74,0.1538,58683271,2026-11-21 19:09:28,58683271_Pub_0_45373_Priv_0_58980_run1EliSolo5.csv
+11,Suleman Saddet Group 6,run1_resnet50_logreg,,0.53,0.4516,0.5796,0.7662,0.7037,0.8444,0.3,0.7755,0.2,58866878,2026-11-25 04:29:19,58866878_Pub_0_45163_Priv_0_57958_run1_resnet50_logreg.csv
+12,Suleman Saddet Group 6,run2_convnext_tiny,,0.5297,0.5969,0.4573,0.7857,0.7778,0.8743,0.4444,0.8,0.0,58867974,2026-11-25 04:57:13,58867974_Pub_0_59692_Priv_0_45725_run2_convnext_tiny.csv
+13,Turrell Taylor,BCC_Run2_Vision_Submission (1),,0.5271,0.5853,0.4727,0.8247,0.8519,0.9006,0.3478,0.8598,0.0,58589126,2026-11-20 01:47:34,58589126_Pub_0_58533_Priv_0_47274_BCC_Run2_Vision_Submission (1).csv
+14,Baseline (Group 2),llm_claude,"Claude Fable 5.1 zero-shot (LLM, prompt only)",0.525,0.4799,0.5781,0.8312,0.9074,0.8837,0.3333,0.8829,0.0,,,llm_claude.csv
+15,Hina Kramer,bluecart_run1(2),,0.517,0.53,0.5072,0.7208,0.6111,0.8364,0.5294,0.7021,0.0,58477336,2026-11-17 17:36:32,58477336_Pub_0_52995_Priv_0_50715_bluecart_run1(2).csv
+16,Elias Abueita,run1_submission,,0.5155,0.5297,0.4955,0.6883,0.5556,0.8072,0.4848,0.6522,0.1176,58848696,2026-11-24 20:04:03,58848696_Pub_0_52972_Priv_0_49545_run1_submission.csv
+17,Turrell Taylor,BCC_Run3_Validated_Submission (1),,0.5047,0.5341,0.4505,0.8377,0.9074,0.9017,0.25,0.8673,0.0,58589878,2026-11-20 02:10:59,58589878_Pub_0_53405_Priv_0_45048_BCC_Run3_Validated_Submission (1).csv
+18,Turrell Taylor,BCC_Run4_Minority_Ensemble_Submission (1),,0.5014,0.5262,0.4765,0.8052,0.8333,0.8994,0.2727,0.8333,0.0,58590425,2026-11-20 02:25:10,58590425_Pub_0_52619_Priv_0_47653_BCC_Run4_Minority_Ensemble_Submission (1).csv
+19,Elias Abueita,run3_submission,,0.4862,0.4851,0.4874,0.6883,0.6852,0.7799,0.4667,0.6981,0.0,58848726,2026-11-24 20:04:58,58848726_Pub_0_48506_Priv_0_48739_run3_submission.csv
+20,Suleman Saddet Group 6,run3_vit_b_16,,0.4852,0.5203,0.447,0.7597,0.7407,0.8439,0.32,0.7767,0.0,58868340,,58868340_Pub_0_52033_Priv_0_44704_run3_vit_b_16.csv
+21,ShaunWS,submission,,0.4798,0.4782,0.4629,0.7662,0.7593,0.8571,0.125,0.8039,0.1333,58645582,2026-11-21 02:01:54,58645582_Pub_0_47821_Priv_0_46291_submission.csv
+22,ShaunWS,submission,,0.4629,0.4397,0.485,0.7338,0.7407,0.8383,0.2727,0.7407,0.0,58743929,2026-11-22 21:57:55,58743929_Pub_0_43965_Priv_0_48502_submission.csv
+23,OctavioC,test_predictions,,0.4312,0.4525,0.4123,0.7468,0.7222,0.8571,0.0952,0.7723,0.0,58755724,2026-11-23 03:17:15,58755724_Pub_0_45253_Priv_0_41226_test_predictions.csv
+24,ShaunWS,submission,,0.4284,0.4219,0.4242,0.7532,0.7407,0.8333,0.1111,0.7692,0.0,58648794,2026-11-21 03:43:55,58648794_Pub_0_42192_Priv_0_42421_submission.csv
+25,ShaunWS,submission,,0.4142,0.4186,0.4054,0.7273,0.6852,0.8315,0.1,0.7255,0.0,58649696,2026-11-21 04:16:02,58649696_Pub_0_41855_Priv_0_40537_submission.csv
+26,Turrell Taylor,submission_bluecart_offline,,0.4018,0.4051,0.3993,0.5844,0.4074,0.7375,0.3913,0.4783,0.0,58588238,2026-11-20 01:20:41,58588238_Pub_0_40510_Priv_0_39930_submission_bluecart_offline.csv
+27,Baseline (Group 2),random_by_share,random guess by class share (dummy),0.2322,0.2296,0.2336,0.4091,0.2963,0.5318,0.0833,0.3137,0.0,,,random_by_share.csv
+28,Baseline (Group 2),majority,"always 'accepted' (dummy, the sample submission)",0.1737,0.1709,0.1765,0.5325,0.0,0.6949,0.0,0.0,0.0,,,majority.csv

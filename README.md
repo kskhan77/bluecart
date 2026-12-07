@@ -1,125 +1,241 @@
-# Blue Cart Check: Dataset (ARI 410/510, Group 2, UM-Flint, Fall 2026)
+# Blue Cart Check
 
-**Task:** given one phone photo of an everyday item, decide whether it goes in Flint's blue recycling cart under the City of Flint curbside rules (Priority Waste).
-**Labels (assigned by annotators, not included at collection time):** `accepted` · `accepted_after_prep` · `not_accepted` · `cannot_determine`. Annotators answer two questions per photo (what kind of item, and what state it is in); the label is computed from the two answers (`annotation/guidelines.md` Section 2).
+**Does this item go in Flint's blue recycling cart?** Take one photo of one item and get an answer in a few seconds.
 
-**Team:** Daud Jan · Hina Kramer · Khurram Shafique · Ian Slackta
-**Dataset link (UM access):** https://github.com/kskhan77/bluecart (public, so every UM student can open it). The photos are in `data/images/`, one row per photo in `data/manifest.csv`, credits in `data/attribution.csv`.
-**License:** CC BY-NC-SA 4.0 (see `LICENSE.md`). The RealWaste photos require the non-commercial, share-alike terms.
-**Annotation tool (hosted):** https://bluecart.khurramshafique.com · **Project Discord:** https://discord.gg/2t2DSNyBm
+ARI 410/510 Machine Learning, UM-Flint, Fall 2026, Group 2: Daud Jan, Hina Kramer, Khurram Shafique, Ian Slackta.
+Instructor: Prof. Steven Wilson.
 
-**Phase 1a deliverables, where each one is (handout Section 6):**
+## Everything in one place
 
-| | Deliverable | Where |
-|---|---|---|
-| (a) | Dataset link with UM access | this repository, `data/` folder (link above) |
-| (b) | Dataset description | this README, Sections 1 to 6 |
-| (c) | License | [`LICENSE.md`](LICENSE.md) |
-| (d) | Annotation instructions | [`annotation/HOW_TO_ANNOTATE.md`](annotation/HOW_TO_ANNOTATE.md) and the guidelines [`annotation/guidelines.md`](annotation/guidelines.md); annotators label at https://bluecart.khurramshafique.com |
-| (e) | Changes from proposal | [`CHANGES_FROM_PROPOSAL.md`](CHANGES_FROM_PROPOSAL.md) |
-| (f) | Custom annotation platform note | not applicable: we configured Potato, the handout's recommended tool. The AI help used along the way is logged in [`docs/AI_USE_LOG.md`](docs/AI_USE_LOG.md) |
+| | Link |
+|---|---|
+| **The app (try it)** | https://bluecart.khurramshafique.com |
+| User guide | this page |
+| Code | https://github.com/kskhan77/bluecart (`app/` is the app) |
+| Dataset | [`data/`](data/) and the [dataset card](docs/DATASET_CARD.md) |
+| Model | [`app/model/`](app/model/) and the [model card](docs/MODEL_CARD.md) |
+| Competition results and why we chose this model | [`docs/MODEL_CHOICE.md`](docs/MODEL_CHOICE.md), table in [`results/phase3_leaderboard.csv`](results/phase3_leaderboard.csv) |
+| Baselines | [`docs/BASELINES.md`](docs/BASELINES.md) |
+| Annotation guidelines (the Flint rules we used) | [`annotation/guidelines.md`](annotation/guidelines.md) |
+| Licenses | [`LICENSE.md`](LICENSE.md): dataset CC BY-NC-SA 4.0, code MIT |
 
 ---
 
-## 1. What one instance is
-One instance = **one JPEG photo of a single everyday item** (or a small group of items when the point is that they are bagged together), shown the way a person would see it just before choosing a bin. Every image has one row in `data/manifest.csv`.
+## 1. Introduction
 
-## 2. Size and composition
-| | Count |
+Flint residents put recycling in a blue cart that Priority Waste collects. The rules are simple to read and hard to
+apply at the cart: a clean plastic tub is accepted, the same tub with food in it is not, a plastic bag never is.
+One wrong item can spoil a load.
+
+Blue Cart Check is a small web app for that moment. You photograph the item with your phone and the app answers
+with one of four labels and a confidence:
+
+| answer | meaning |
 |---|---|
-| Total images | 648 |
-| Team-photographed | 108 (17%): 77 by Ian Slackta (category set `hard`), 31 by Hina Kramer (category set `paper`, added 2026-10-06) |
-| Sourced | 540 (83%): RealWaste 360, Kaggle Drinking Waste 160, Wikimedia Commons 20 |
-| Category sets: containers / paper / disposables / hard | 340 / 171 / 0 / 137 |
-| Collection dates | 2026-09-28 to 2026-10-06 |
+| **Accepted** | put it in the blue cart as it is |
+| **Accepted after prep** | accepted material, but rinse, empty, flatten or un-bag it first |
+| **Not accepted** | never the blue cart: trash, or a drop-off site |
+| **Cannot determine** | the photo does not show enough; take a closer one |
 
-Responsibility sets are written in the `notes` column: Daud Jan 175, Hina Kramer 146, Khurram Shafique 185, Ian Slackta 142. Hina's 146 are her 31 phone photos plus 115 sourced images. Ian's 142 are his 77 phone photos plus 65 sourced images. The other three sets are sourced images that member is responsible for. There are no `disposables` rows yet, because Khurram's own campus-disposables photos are not in the dataset.
+It is for residents and students who want a quick second opinion, and for classmates who want to see what a small
+model trained on 463 photos can and cannot do. It is a class project, **not an official City of Flint service**.
+The model is right on about three test photos in four; Section 5 says where it fails.
 
-## 3. Files and format
-```
-data/
-  images/bcc_00001.jpg ...   all images: JPEG, RGB, long edge 512 px, no metadata
-  manifest.csv               one row per image (columns below)
-  attribution.csv            source URL / author / license for every sourced image
-annotation/
-  guidelines.md              annotation guidelines (v1.0)
-  HOW_TO_ANNOTATE.md         annotator setup instructions
-  potato/config.yaml         Potato annotation tool config
-scripts/
-  prepare_images.py          EXIF strip + resize + rename + manifest
-  dataset_stats.py           descriptive stats + charts
-  make_annotation_packs.py   agreement set + per-annotator packs
-  labeling_time.py           seconds per photo from the annotation tool's log
-  show_labels.py             table + photo review page of the labels given so far
-  make_hf_space.py           optional: build the folder for hosting the tool on Hugging Face
-  explore_embeddings.py      PCA / k-means / near-duplicate check
-  compute_agreement.py       Phase 2: Fleiss kappa, Krippendorff alpha, majority labels
-  compile_annotations.py     Phase 2a: the hosted tool's answers as one table (one column per person)
-  agreement_phase2.py        Phase 2a: Krippendorff alpha, percent agreement, majority label + tie list
-  make_adjudication_workbook.py  Phase 2a: Excel sheet for settling disagreements (thumbnails, dropdown)
-  merge_adjudication.py      Phase 2a: filled workbook(s) -> gold_labels.csv (kept private: hidden test labels)
-  label_distribution.py      Phase 2a: label counts chart (docs/figures/label_distribution.png) + imbalance numbers
-  make_kaggle_files.py       Phase 2a: group-safe stratified split + Kaggle files (deploy/kaggle; solution.csv stays private)
-  score_submission.py        Phase 2a: macro-F1 (Public / Private / All), per-class P/R, recall on not_accepted, confusion matrix
-  models/baseline_dummy.py   Phase 2a: majority and random baselines -> Kaggle submissions + results/results.csv
-  models/baseline_lr.py      Phase 2a: ResNet-50 embeddings + logistic regression (the trained benchmark)
-  models/baseline_llm.py     Phase 2a: gathers and scores the zero-shot LLM answers (prompt: models/llm_prompt.txt; write-up: docs/BASELINES.md)
-  make_splits.py             group-safe train/val/test split
+## 2. Usage
+
+### On the website
+1. Open https://bluecart.khurramshafique.com on a phone or a computer.
+2. **Phone:** tap **Take a photo** and photograph one item. **Computer:** drop a photo on the box, or click one of
+   the four example photos.
+3. Read the answer card: the label, the confidence, what the item looks like, the Flint rule for it and what to do.
+4. Optional: tap **Yes, it is right** or **It is wrong** (then pick the right answer). This helps us find mistakes.
+
+**From a poster or the on-screen QR code:** scan the code with a phone camera, tap the screen once, take the photo.
+The answer appears by itself. The header has a **Print as a poster** link that makes a one-page sign with the code.
+
+A photo with **several items** is marked up: each item found gets a name tag, blue with a cart for blue-cart
+items, red for not accepted, grey for "not sure". Tap a tag to see that item's answer.
+
+### On your own computer
+Python 3.12, no GPU needed. From the repository root:
+
+```bash
+pip install -r app/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-**`manifest.csv` columns**
-| Column | Meaning |
+```bash
+python app/app.py
+```
+
+Then open http://localhost:7860. The first start downloads two public weight files (about 175 MB); the model we
+trained is already in `app/model/`. With Docker: `docker build -f app/Dockerfile -t blue-cart-check .` and
+`docker run -p 7860:7860 blue-cart-check`.
+
+### From code (API)
+```bash
+pip install gradio_client
+```
+
+```python
+from gradio_client import Client, handle_file
+
+client = Client("https://bluecart.khurramshafique.com/")
+card_html, scores, result = client.predict(handle_file("my_item.jpg"), api_name="/predict")
+print(result["label"], result["confidence"])        # for example: accepted 0.9738
+```
+
+`result` for one item:
+
+```json
+{"label": "accepted", "label_name": "Accepted", "confidence": 0.9738, "sure": true,
+ "advice": "Goes in the blue cart as it is: clean, empty and loose.",
+ "probabilities": {"accepted": 0.9738, "accepted_after_prep": 0.0008, "cannot_determine": 0.018, "not_accepted": 0.0073},
+ "decided_by": "model", "uncertain_because": null,
+ "looks_like": "a glass bottle", "rule": "Glass bottles are accepted when they are empty and dry.",
+ "second_choice": {"label": "cannot_determine", "confidence": 0.018},
+ "seconds": 0.215, "model": "blue-cart-check-resnet50-lr 1.0"}
+```
+
+For a photo with several items, `label` is `null`, `several_items` is `true` and `items` holds one such result per
+item with its box.
+
+## 3. Documentation
+
+### 3.1 What happens to a photo
+```
+photo ──> checks (is it an image? large enough? not a person, room, animal or screen?)
+      ──> several items?  a detector proposes boxes; each cut-out goes through the steps below
+      ──> ResNet-50 (frozen)  ──> 2,048 numbers ──> scaler + logistic regression ──> 4 probabilities
+      ──> MobileCLIP names the item ──> the Flint rule for that item is shown next to the answer
+      ──> answer card (under 60% confidence: "not sure", with the two most likely answers)
+```
+
+| Part | File | What it is |
+|---|---|---|
+| The page and the API | `app/app.py` | Gradio 6 app: layout, answer card, QR code, recent list, feedback |
+| Loading models, checking input, predicting | `app/predictor.py` | `Predictor.predict()` for one item, `find_items()` for several |
+| Our trained model | `app/model/blue_cart_head.npz`, `model_info.json` | scaler + logistic regression weights (52 KB) |
+| Item names and rules | `app/model/item_names.json`, `item_names.npz`, `clip_visual.safetensors` | 41 item descriptions with the Flint rule for each |
+| Example photos | `app/examples/` | one per label, taken from the training photos |
+| Tests | `tests/test_app.py` | `pytest -q` |
+
+### 3.2 The model
+A frozen ResNet-50 (ImageNet weights) turns the photo into 2,048 numbers; a logistic regression trained on our 463
+labeled photos turns those into the four probabilities. It is the Phase 2a baseline, unchanged. Details, training
+recipe, scores and the confusion matrix are in the [model card](docs/MODEL_CARD.md).
+
+| on the 154 test photos | value |
 |---|---|
-| `id` | image ID, `bcc_00001` ... |
-| `image_path` | path relative to `data/` |
-| `width`, `height` | pixels after resizing |
-| `source` | `team`, `wikimedia`, `openverse`, `openimages`, `realwaste`, `kaggle_drinking_waste` |
-| `source_url` | original URL (sourced images only) |
-| `license` | `CC-BY-4.0` (team) or the source image's own license (`CC0-1.0`, `CC-BY-x.x`, and for RealWaste `CC-BY-NC-SA-4.0`, see `LICENSE.md`) |
-| `attribution` | photographer (team) or the original author of a sourced image. Never a team member for an image we did not take. If a sourced batch is assigned to a team member's set, that is written in `notes` |
-| `capture_date` | date taken, read from the phone's EXIF "date taken" (team) or date downloaded (sourced). If a team photo has no EXIF date, the file's date is used and `notes` says so |
-| `setting` | `kitchen`, `office`, `bin_station`, `outdoor`, `dining`, `other` |
-| `category_set` | which collection set it belongs to (`containers`, `paper`, `disposables`, `hard`) |
-| `item_count` | number of items in the photo |
-| `item_group_id` | same physical object photographed in several states (e.g. clean/dirty) shares one id; splits keep a group together |
-| `sha1` | hash of the original file, used to drop duplicates |
-| `notes` | free text. Entries starting with `REVIEW:` flag a photo that a team member must check (e.g. a person in frame) before release |
+| macro-F1 (the competition metric) | 0.539 |
+| accuracy | 0.760 |
+| recall on `not_accepted` | 0.722 |
+| always answering `accepted` (for comparison) | macro-F1 0.174 |
 
-## 4. How the data was collected (reproducible procedure)
-**Team photos (77 images, 12%).** Ian Slackta photographed not-accepted and hard cases with his phone between 2026-09-28 and 2026-09-29. Daud Jan, Hina Kramer, and Khurram Shafique have not added their own phone photos yet. The sets named below are what each person is responsible for. Sourced images in those sets keep the original author in `attribution.csv`:
-- **Daud Jan:** containers (plastic tubs/jugs/bottles, glass jars, cans, foil trays, aerosol cans)
-- **Hina Kramer:** paper and cardboard (boxes flat and unflattened, pizza boxes, newspaper, cartons, paper cups)
-- **Khurram Shafique:** campus disposables (coffee cups, plastic cups and lids, straws, cutlery, packets, styrofoam, takeout containers, water bottles)
-- **Ian Slackta:** not-accepted and hard cases (bags and film, bagged recyclables, bubble wrap, hangers, cords, batteries/electronics, ceramic/Pyrex, deliberately ambiguous shots)
+**Why this model and not the competition winner:** see [`docs/MODEL_CHOICE.md`](docs/MODEL_CHOICE.md). In short,
+the best classmate run scored 0.617, a gap that is within the noise of 154 photos; ours is the candidate we can run
+on a one-core server, at no cost, without sending photos to anyone, and can rebuild from this repository.
 
-Rules followed: one item per photo (except bagged-group shots); vary background and lighting; when an item can appear in two states (clean/dirty, loose/bagged, flat/unflattened), photograph **both** as separate images; no people, faces, names or addresses in frame; items we hold or placed ourselves, never other people's bin contents.
+The training recipe is `models/baseline_lr.py` (features, choice of `C` on validation, refit) and
+`models/export_app_model.py` (writes `app/model/`). Both end by scoring the test photos, so they need the test
+labels file, which is not in this repository yet (it was the hidden answer file of the class competition); ask the
+team for it. The training itself uses only `data/images/`, `data/labels_trainval.csv` and `data/splits.csv`.
 
-**Sourced photos (540 images, 88%).** URL, author, and license are in `attribution.csv`. Existing material-type tags were **not** used as labels. The proposal named Wikimedia Commons, Openverse, and Open Images. This release uses Wikimedia Commons plus two existing datasets (RealWaste and Kaggle Drinking Waste). Openverse and Open Images were not used.
+### 3.3 The data
+648 photos of single items, 617 of them labeled by 15 annotators with two questions per photo; the label is the
+majority vote. Train 405, validation 58, test 154. Collection, sources, licenses, agreement between annotators
+(Krippendorff's alpha 0.46) and known biases are in the [dataset card](docs/DATASET_CARD.md).
 
-**Images we did not take ourselves (added Oct 4, 2026).** 540 images come from two public datasets and Wikimedia Commons. They were added in two rounds: a first sample with seed 42, and a second sample for the containers set with seed 7. Their own class labels (material type) were not used and are not stored in the manifest; the original file name is kept only in `attribution.csv` so each image can be traced back.
-- **RealWaste** (Sam Single et al., https://github.com/sam-single/realwaste): 360 of its 4,752 images. A random sample per folder with `--sample N --seed 42`: Cardboard 70, Paper 70, Glass 30, Metal 40, Plastic 50, Miscellaneous Trash 30, Food Organics 10, Textile Trash 10, Vegetation 10. Second round with `--seed 7`: Glass 10, Metal 15, Plastic 15. Waste items photographed one at a time at a landfill facility in Australia.
-- **Drinking Waste Classification** (Arkadiy Serezhkin, Kaggle, CC0): 160 of its about 4,828 photos from `rawimgs/` (cans, glass bottles, plastic milk bottles, plastic drink bottles): 25 per folder with seed 42, then 15 per folder with seed 7.
-- **Wikimedia Commons**: 20 photos chosen by hand from the categories "Disposable aluminium foil food containers", "Spray cans", "Cans", "Glass jars", "Plastic food containers" and "Margarine tubs". Only CC0, public domain and CC BY files that show one everyday item and no people were kept. Each has its own author, license and page link in `attribution.csv`.
+### 3.4 Speed and size
+| | |
+|---|---|
+| Model time per photo | 0.2 s on a laptop CPU; 0.13 s on the server for the four-label model alone |
+| Whole check on the public server (1 CPU core, 0.9 GB memory) | 1 to 3 seconds, including item name and the search for several items |
+| First check after a restart | slow (the app runs one warm-up check at start so visitors do not wait) |
+| Weights | ours 52 KB; ResNet-50 98 MB; MobileCLIP image half 23 MB; detector 75 MB |
+| GPU | not needed |
 
-**Processing.** `scripts/prepare_images.py` read the capture date from each photo, applied the EXIF rotation, then removed all metadata (including GPS), resized to 512 px on the long edge, renamed to `bcc_#####.jpg` and dropped byte-identical duplicates. Raw files of the same object in different states were named `object__state.jpg`, which sets a shared `item_group_id`.
+### 3.5 Bad input
+The app does not crash on, and explains: a file that is not an image, an image smaller than 64 pixels on a side, an empty
+upload, a very large photo (it is shrunk first), and a photo of a person, a room, an animal or a screen (refused,
+never stored).
 
-**Sampling.** For the team photos, every file in `data/raw/ian/` was kept except byte-identical duplicates, which the script skips. No separate count was kept of shots discarded before that folder was handed in. The 540 sourced images are a described sample, not the whole source dataset: RealWaste and Kaggle rows were drawn at random with a fixed seed (seed 42, then seed 7 for the containers round). The 20 Wikimedia photos were chosen by hand (one everyday item, no people, CC0 / public domain / CC BY only).
+### 3.6 Settings (environment variables, all optional)
+| Variable | Meaning |
+|---|---|
+| `PORT` | port to listen on (default 7860) |
+| `BLUECART_PUBLIC_URL` | public address, used for the QR code |
+| `BLUECART_MODEL_REPO` | load the model files from a Hugging Face model repository instead of `app/model/` |
+| `BLUECART_ITEM_NAMES=0` | run without item names |
+| `BLUECART_MULTI=0` | run without the several-items search |
+| `BLUECART_THREADS` | CPU threads for one prediction |
+| `BLUECART_RECENT_DIR`, `BLUECART_FEEDBACK_FILE` | where the recent photos and the feedback are kept |
 
-**Missing data.** `source_url` is blank for team photos on purpose. `setting` is `other` for all 648 rows, because both the team batch and the sourced batches were ingested with that one setting. `item_count` is 1 for every row and was not checked photo by photo on the sourced images. Fourteen team photos had no EXIF date, so `capture_date` is the file date and `notes` says so. Sourced `capture_date` values are the download date (2026-10-04), not the day the original photographer took the picture. Six rows are flagged `REVIEW:` and still included: `bcc_00040` (part of a person at the edge), `bcc_00025`, `bcc_00026`, and `bcc_00073` (looking into a bin), `bcc_00410` and `bcc_00413` (a shoe tip). They were left in because annotators have already started on the live tool.
+No keys or passwords are needed, and none are in the code.
 
-## 5. Estimated labeling time
-From our timed internal pilot on Oct 5, 2026 (160 photos, 3 team annotators, measured with `scripts/labeling_time.py` from the tool's click log): **about 6 seconds per photo** (median; mean 11 s), so roughly **300 to 500 photos per hour** for someone who already knows the rules. Classmates who see the guidelines for the first time will be slower, so we plan with **about 200 photos per hour**, including reading the welcome page. Hard cases (cup vs. tub, residue) take longer.
+### 3.7 What the public site stores
+- **Recently checked:** a 480-pixel copy of a checked photo, without metadata, is shown to other visitors in the
+  "Recently checked" row; only the newest 15 are kept. Untick the box under the photo to opt out.
+- **Feedback:** a thumbs up or down is saved with the answer; the photo is kept with it only while the
+  "keep my photo" box is ticked. Feedback photos are seen by the team only and are not in this repository.
+- Refused photos (people, rooms, animals, screens) are never stored.
 
-## 6. Annotation plan
-About 6 external annotators × 1 hour (each student in the class annotates for two other teams), plus the four of us as internal annotators, all on the hosted tool at https://bluecart.khurramshafique.com.
-- **Agreement set:** 30 photos labeled by **every** annotator (up to 10 labels each) for inter-annotator agreement and a majority-vote check in Phase 2.
-- **Coverage with a second opinion (first round, to 2026-10-15):** every other photo was labeled by **2** annotators. Each annotator got the 30 shared photos and then the next 170 photos that still needed a label, 200 in total, about one hour.
-- **Since 2026-10-16 ("least annotated first"):** the first round's lists were all handed out, so the tool now gives each person 3 photos to start and then one at a time, always the photo with the fewest labels, with a ceiling of 10 labels per photo. New annotators therefore begin with the photos that have one or two labels and never see the shared photos that already have nine. 200 photos per person stays the default and can be raised per person on the admin page; a photo held by someone who stopped returns to the pool after 24 hours.
-- **Result:** when 7 annotators finish, all 617 photos of the current round have 2 labels (Hina's 31 photos, added on 2026-10-06, join the next round so the shared set stays fixed) and the 30 shared ones have up to 10. With only 6 classmates, 540 photos have 2 labels and the team labels the remaining 77. Where the two labels disagree (about a quarter of the photos in our pilot), a team member adds a third label, so every photo ends with a majority.
+### 3.8 Where it runs
+One small Azure virtual machine (Azure for Students), behind a Cloudflare tunnel, started by systemd. The same
+folder runs anywhere Python or Docker runs (`app/Dockerfile` is ready for Google Cloud Run).
 
-Why: two labels per photo keep every photo checkable and give the two annotators per image our proposal promised, while fitting the roughly 6 classmate-hours the handout predicts for our class size. Three labels everywhere would need about 9 hours we will not get; one label would leave the disagreements we saw in the pilot undetected.
+### 3.9 Repository map
+```
+app/            the app (page, predictor, model files, examples, Dockerfile, pinned requirements)
+data/           photos, manifest, attribution, train/val labels, splits
+annotation/     guidelines and the Potato annotation tool configuration
+models/         baselines, the training script and the two export scripts for the app
+scripts/        data pipeline, agreement, Kaggle files, scoring, the Phase 3 leaderboard
+results/        results.csv (baselines), phase3_leaderboard.csv (every competition run on the full test set)
+docs/           cards, model choice, baselines
+tests/          pytest
+```
 
-The hosted tool is built with `python scripts/make_hf_space.py --out deploy/local_server --no-backup --shared 30 --per-annotator 200 --annotators 12 --labels-per-photo 10 --keep-photo-list` (strategy `least_annotated` and a 24-hour hold reclaim are the script's defaults; the first round used `--annotators 10 --labels-per-photo 2 --strategy fixed_order`). The zip packs from `make_annotation_packs.py` remain as the offline alternative.
+## 4. Contributions
 
-## 7. Use of AI tools
-The processing scripts, Potato config and README template were drafted with Claude (Anthropic) and reviewed/tested by the team. Claude Code also ran the pipeline and the end-to-end test of the annotation tool, and copied the rule wording in the guidelines from the city and hauler pages. No annotation was done by an AI tool. The full log is in `docs/AI_USE_LOG.md`.
+| Who | What |
+|---|---|
+| **Khurram Shafique** (project lead) | project plan and repository; hosting of the annotation tool and of the app; Kaggle competition host; tiebreak of the 63 tied photos; the app, the Phase 3 leaderboard and this documentation |
+| **Daud Jan** (data lead) | responsible for the containers photo set; annotation |
+| **Hina Kramer** (annotation lead) | annotation guidelines; 31 paper and cardboard photos; annotation; a run in our own competition |
+| **Ian Slackta** (modeling and deployment lead) | 77 photos of not-accepted and hard cases; annotation |
+
+**Classmates.** Fifteen people labeled the photos, eleven of them classmates from other groups. Eleven classmates
+and teams competed on our task with 24 runs: Elijah Zinsli, Jerad Dunne (Group 1), Valen Bustamante, David Vargas,
+Elliot Pak, Suleman Saddet (Group 6), Turrell Taylor, Hina Kramer, Elias Abueita, ShaunWS and OctavioC. Their runs
+are the comparison in `docs/MODEL_CHOICE.md`, and the fact that the best of them beat our baseline is part of that
+analysis.
+
+**Sources.** RealWaste (Sam Single et al., CC BY-NC-SA 4.0), Drinking Waste Classification (Arkadiy Serezhkin,
+CC0), Wikimedia Commons (each file's author in `data/attribution.csv`). Models: torchvision ResNet-50 and
+Faster R-CNN, Apple MobileCLIP2-S0 through `open_clip`. Tools: Potato (annotation), Gradio (app), scikit-learn.
+Rules: City of Flint curbside recycling program and Priority Waste.
+
+## 5. Limitations
+
+- **It makes mistakes: about one test photo in four.** On 10 of 54 not-accepted test items it answered "accepted".
+  Do not treat the answer as the city's word. When unsure, leave it out of the cart.
+- **Background matters.** The training photos mostly show an item on a plain floor or table. The same water
+  bottle was accepted on the floor and not accepted when held in a hand. Photograph the item alone, on a plain
+  surface, filling most of the picture.
+- **It cannot see clean or dirty well.** "Accepted after prep" is found for 4 of 13 test items. Residue inside a
+  container is often invisible in a photo.
+- **Only four answers.** An object the model never saw still gets one of the four labels. The app refuses people,
+  rooms, animals and screens, and answers plants and yard waste by rule, but other unknown objects are guessed.
+- **Several items:** small or unusual items are missed (a pepper shaker next to a mug was not found), and each
+  cut-out is judged without the rest of the photo.
+- **Item names are guesses too.** When the name's rule and the model disagree, the answer is shown as uncertain;
+  the name never overrides the model, because on labeled photos the model was right far more often (35 to 4).
+- **Confidence is not calibrated.** Under 60% the app says "not sure"; above that, the number is still only the
+  model's own estimate.
+- **Small, noisy data.** 463 training photos, 154 test photos, annotators agreed moderately (alpha 0.46). Scores
+  move by several points with a handful of photos.
+- **Flint only, October 2026 rules.** Other cities and later rule changes are not covered.
+- **Small server.** One CPU core: a check takes 1 to 3 seconds and several visitors at once wait in a queue.
+- **The example photos come from the training set,** so the app is very confident on them. Use your own photo to
+  see real behaviour.
+- **English only.**
