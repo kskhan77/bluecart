@@ -103,6 +103,7 @@ scripts/
 ```
 
 **`manifest.csv` columns**
+
 | Column | Meaning |
 |---|---|
 | `id` | image ID, `bcc_00001` ... |

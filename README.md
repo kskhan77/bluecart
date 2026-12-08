@@ -12,9 +12,9 @@ Instructor: Prof. Steven Wilson.
 | **The app (try it)** | https://bluecart.khurramshafique.com |
 | User guide | this page |
 | Code | https://github.com/kskhan77/bluecart (`app/` is the app) |
-| Dataset | [`data/`](data/) and the [dataset card](docs/DATASET_CARD.md) |
-| Model | [`app/model/`](app/model/) and the [model card](docs/MODEL_CARD.md) |
-| Competition results and why we chose this model | [`docs/MODEL_CHOICE.md`](docs/MODEL_CHOICE.md), table in [`results/phase3_leaderboard.csv`](results/phase3_leaderboard.csv) |
+| Dataset | [`data/`](data/) and the [dataset card (PDF)](docs/DATASET_CARD.pdf) |
+| Model | [`app/model/`](app/model/) and the [model card (PDF)](docs/MODEL_CARD.pdf) |
+| Competition results and why we chose this model | [model choice and mistakes analysis (PDF)](docs/MODEL_CHOICE.pdf), table in [`results/phase3_leaderboard.csv`](results/phase3_leaderboard.csv) |
 | Baselines | [`docs/BASELINES.md`](docs/BASELINES.md) |
 | Annotation guidelines (the Flint rules we used) | [`annotation/guidelines.md`](annotation/guidelines.md) |
 | Licenses | [`LICENSE.md`](LICENSE.md): dataset CC BY-NC-SA 4.0, code MIT |
